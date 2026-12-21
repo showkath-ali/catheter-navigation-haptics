@@ -4,6 +4,14 @@ Research companion repository for *Quantifying Fine Motor Precision for Catheter
 
 The study materials describe a comparison of viscosity-off and high-viscosity conditions across 275 traces from 23 participants.
 
+## Research overview
+
+The study explores whether a calibrated force-feedback pen task can measure fine tip control relevant to catheter-navigation training. Participants traced three-turn Archimedean spirals in three sizes, inward and outward, with the simulated viscosity either switched off or resisting pen motion. The task measures path-tracing error in millimeters alongside completion time and movement characteristics.
+
+The LaTeX manuscript snapshot reports that mean tracing error was lower with high viscosity (0.521 mm versus 0.441 mm, a 15% reduction), while completion took 17% longer. It reports an 8.8% lower error after adjusting for completion time and other task factors. An exploratory classifier distinguished the viscosity condition with 92.4% accuracy under leave-one-participant-out evaluation, and tracing error showed moderate within-session repeatability (ICC 0.72).
+
+These are simulator findings from 23 healthy adults—not evidence of improved clinical performance or catheter-navigation skill. The manuscript PDF and LaTeX snapshot disagree on round-wise effect estimates; verify the intended values against the working manuscript before citing them. The task's value for assessing trainees or experienced operators remains to be established.
+
 ## Repository contents
 
 | Path | Contents |
