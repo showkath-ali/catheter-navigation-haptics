@@ -1,0 +1,6 @@
+effect,key,power_at_23,N_80,N_90,dz
+Viscosity (main effect),visc,1.0,8,10,1.158
+Viscosity x round,vxr2,0.574,40,52,0.46
+Small vs big spiral,small,0.71,30,39,0.535
+Outward vs inward,out,0.33,70,93,0.341
+Viscosity x size (medium vs big),vxsize,0.228,112,149,0.268

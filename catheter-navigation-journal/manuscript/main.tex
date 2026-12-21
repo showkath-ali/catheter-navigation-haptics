@@ -1,0 +1,863 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}% 
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+\usepackage{tabularx}
+\usepackage{float}
+\newcommand{\colfig}[3]{%
+  \begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}%
+}
+
+\begin{document}
+
+\title[Quantifying Fine Motor Precision For Catheter Navigation Through Haptic Based Assessment]{Quantifying Fine Motor Precision For Catheter Navigation Through Haptic Based Assessment}
+
+% \author*[1]{\fnm{Tahera} \sur{Begum}}
+% \author[1]{\fnm{Zia} \sur{Uddin}}
+% \author[1]{\fnm{Showkath Ali} \sur{Mohammed}}
+% \author[1]{\fnm{Sara} \sur{Fatima}}
+% \author[1]{\fnm{Siri Pratyusha} \sur{Konakanchi}}
+% \author[1]{\fnm{AmirHossein} \sur{MajidiRad}}
+% \affil*[1]{\orgname{Purdue University Northwest}, \orgaddress{\city{Hammond}, \state{IN}, \country{USA}}}
+
+\abstract{Crossing a blocked coronary artery requires precise control of the guidewire tip. Training measures such as completion time give instructors limited information about how closely the tip followed the intended path. We developed a force-feedback pen task that measures how far the pen tip deviates from a target path, in millimeters. Twenty-three healthy adults traced three-turn spirals of three sizes inward and outward with viscosity switched off (OFF) or with viscosity opposing pen motion (HIGH). We analysed 275 traces. With HIGH viscosity, mean tracing error fell from 0.521 to 0.441 mm (15\%, p < 0.001), and participants took 17\% longer to finish. After accounting for completion time, spiral size, tracing direction, and round, estimated error was 8.8\% lower. The adjusted reduction was larger in the second round than in the first (23\% versus 8\%, interaction p = 0.016), possibly because of adaptation to the viscosity or practice with the task. The largest observed reduction occurred in the middle turn. Under HIGH viscosity, participants made more frequent changes in pen speed, and a separate smoothness measure indicated less smooth motion. An exploratory machine-learning model identified the viscosity setting from tracing patterns with 92.4\% accuracy when each participant was held out in turn. Error scores showed moderate repeatability across rounds (intraclass correlation coefficient 0.72). Simulations estimated 80\% power to detect a 9.3\% overall reduction before accounting for completion time. Simulator assessments should compare users under the same viscosity setting and interpret tracing accuracy alongside movement measures. Studies with trainees and experienced operators are needed to determine whether the task distinguishes skill levels.}
+
+% Millimeter-scale control of the guidewire tip is critical for safely navigating chronic total occlusions while minimizing the risk of vessel perforation. Current catheter-navigation skill assessments rely on completion time, checklists, or phantom procedures, so fine tip control is rarely isolated or measured in physical units for objective training assessment. This study aimed to develop a calibrated haptic-pen task for quantifying fine motor precision relevant to catheter-navigation training and to evaluate how viscous viscosity affects tip-path accuracy. Twenty-three healthy adults used an interactive haptic system with a graphical user interface (GUI) to trace three-turn Archimedean spirals of three sizes, both inward and outward, under two viscosity conditions, yielding 275 analysed traces. The haptic pen's motion was calibrated to millimeters with a ±2.9\% tolerance. The high-viscosity condition reduced mean tracing error from 0.521 to 0.441 mm (15\%; p < 0.001, dz = 0.95; 20 of 23 participants). Tracing was 17\% slower, yet error remained 9\% lower after adjusting for completion time (p = 0.025). The improvement increased from 8\% in the first round to 23\% in the second and was concentrated in the middle turn of the spiral. The error score demonstrated moderate within-session repeatability (ICC = 0.72). The task provides a calibrated, repeatable measure of fine tip control with individualized performance feedback, offering a potential tool for objective skill assessment in catheter-navigation training.} 
+\maketitle
+
+% \section{Introduction}
+% In percutaneous coronary intervention for chronic total occlusion (CTO), the operator uses a guide-wire to cross a blocked coronary artery. A bend greater than $45^\circ$ within the blockage is one of five J-CTO predictors of failure to cross within 30~min \cite{Morino2011}. In a European registry of 8{,}673 CTO procedures, 89.1\% were technically successful and 3.8\% involved coronary perforation \cite{Vadala2024}. In a separate CTO series, guide-wire exit was the most common mechanism of perforation \cite{Azzalini2019}. Few techniques use guide-wire tip bends of just 1--2~mm, which motivates studying tip control at the millimeter scale \cite{Novelli2024}.
+
+% \vspace{3mm}
+% \noindent Previous studies of endovascular skill linked tool-tip smoothness to expert ratings and found that experienced operators applied less force and made fewer movement reversals \cite{Estrada2016,RafiiTari2017}. These findings suggest that measures of how the tip moves can complement measures of accuracy. Haptic feedback can render interaction forces in robotic surgical systems \cite{Patel2022}. Spiral drawing has been used to study fine motor control \cite{Pullman1998, Wang2025}, and velocity-dependent forces provide a controlled way to change the viscosity felt during movement \cite{Shadmehr1994}. Our earlier haptic-pen studies used fixed-radius circles and reported tracing error in Unity units \cite{MajidiRad2024,Wight2024}. This left open how viscous viscosity affects tracing error and movement patterns when curvature changes within a single trace.
+
+% \vspace{3mm}
+% \noindent The main contribution of this study is a calibrated haptic-pen task that measures tip-tracing error in millimeters along a three-turn Archimedean spiral. Following a path with changing curvature lets us examine one aspect of tip control relevant to guide-wire navigation. The study examined whether viscous viscosity changed tracing error and how the estimated effect changed after accounting for completion time. It also examined where along the spiral the error changed, whether the effect differed between rounds, and whether viscosity affected path efficiency or sub-movement rate. If these measures depend on the force setting, that setting matters when comparing performance in haptic skill assessments. The following section describes the spiral tracing task and how the effect of viscosity was measured.
+
+\section{Introduction}
+
+Precise instrument control matters during procedures such as tumour removal, where the operator works close to tissue that needs to be preserved. A related challenge in endovascular procedures is guiding an instrument along a narrow, curved path. During percutaneous coronary intervention for chronic total occlusion (CTO), the operator uses a guidewire to cross an occluded segment of a coronary artery. A bend greater than $45^\circ$ within the lesion is one of five J-CTO predictors of failure to cross within 30~min \cite{Morino2011}. In a European registry of 8{,}673 CTO procedures, 89.1\% were technically successful and 3.8\% involved coronary perforation \cite{Vadala2024}. Guidewire exit is the most frequent perforation mechanism in another CTO study series \cite{Azzalini2019}. Some cross-over techniques employ guidewire tips having bends of only 1--2~mm, which suggests researching the tip dynamics on a millimeter scale \cite{Novelli2024}.
+
+\vspace{3mm}
+
+\noindent Endovascular navigation is partly based on visualization of the environment and the behaviour of the instrument itself. Motion-adapted displays and stereo views have been explored to show instrument position \cite{lit04,lit27}, while mixed reality and fluoroscopic overlays can show instrument shape \cite{lit01,lit15}. \noindent The third approach for instrument tracking is electromagnetic tracking \cite{lit26}, and the fourth is image-based determination of the forces exerted on the guidewire \cite{lit17}. On the other hand, instrument design plays an important role in navigation. Several studies have addressed the learning curve for complex catheters \cite{lit05}, the mobility of magnetic instruments \cite{lit02,lit12}, and the use of steerable guidewires to reach the target vessel \cite{lit16,lit25,lit29}. Finally, navigating a flexible instrument through branching structures poses a problem in robotic bronchoscopy \cite{lit11}. Endovascular navigation simulations and benchmarks allow for comparison of navigation techniques under controlled conditions \cite{lit03,lit10}. Simulated CTO models and the CathPilot studies illustrate how these settings can be used to evaluate devices before clinical use \cite{lit24,lit13,lit20}.
+
+\vspace{3mm}
+
+\noindent Furthermore, studies in such controlled environments are useful in analyzing how operators use the tool. The smoothness of the tool tip is associated with expert assessments, and force and motion measurements have been used to classify different levels of endovascular proficiency \cite{Estrada2016,RafiiTari2017}. Motion analysis has also been used for assessing virtual task competency and studying the impact of anatomical complexity on performance \cite{lit14,lit28}. Valve implantation and coronary catheterization studies have also described the motions of the instrument during particular tasks \cite{lit07,lit23}, while image-based and multimodal approaches have incorporated motion and force measurements for the assessment of skill \cite{lit09,lit08}. In a haptic task, the force setting can change what the operator feels \cite{Patel2022}, and the interpretation of smoothness measures depends on the movement being assessed \cite{Balasubramanian2015,Cornec2024}. This raises a question for skill assessment. If the same person traces more accurately under one force setting while making more frequent sub-movements, how should the two measures be interpreted together?
+
+\vspace{3mm}
+\noindent Spiral drawings have been used in digitized tasks to measure fine motor skills \cite{Pullman1998,Wang2025}. Constrained path models connect movement time with the challenge posed by the path, and velocity-dependent force fields allow for manipulation of forces acting on the moving object \cite{Accot1997,Shadmehr1994}. In previous studies using a haptic-pen, the paths were fixed-radius circles, and results were presented in terms of tracing error measured in Unity units \cite{MajidiRad2024,Wight2024}. This means that the influence of viscosity on millimeter-level tracing error and movement behavior in a changing curvature context has not been investigated yet. Viscosity could affect tracing error, slowing down the pen and giving participants more time to adjust its location. It could also influence the frequency of sub-movement decomposition.
+
+\vspace{3mm}
+\noindent This experiment involves an evaluation of a haptic-pen task where the error is quantified using millimeters during the tracing of a three-turn Archimedean spiral. The variable curvature of this spiral is an aspect of path following related to guidewire steering. The participant traced the spiral for three different diameters, both inside and outside, with and without viscosity. Maintaining the visual task constant irrespective of the viscosity conditions enabled the researchers to investigate the effects of force settings on tracing performance. The study addressed three research questions which are as follows: 
+\begin{itemize}
+\item \textbf{RQ1:} How does viscosity affect tracing error, and how does the estimated difference change after accounting for completion time?
+\item \textbf{RQ2:} How does the difference in tracing error between viscosity conditions vary by spiral turn and experimental round? How does overall tracing error vary by spiral size and direction?
+\item \textbf{RQ3:} How does viscosity affect sub-movement rate, movement smoothness, and path efficiency?
+\end{itemize}
+
+
+\section{Methodology}
+\subsection{System Architecture and Design Rationale}
+This framework presents an experimental approach to measuring pen-tip control during spiral tracing under two viscosity conditions. It combines a force-feedback stylus with a Unity tracing task so that viscosity can be varied while the visual task remains the same. Spiral tracing is a trajectory-based task in which participants guide the tip along a prescribed path \cite{Accot1997}. The system components along with the transfer of the pen-tip coordinates, force signals, and trace recordings can be seen in Figure~\ref{fig:architecture}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/architecture1.png}
+\caption{The system architecture used in the haptic spiral-tracing experiment. The 3D Systems Touch device communicates the measured pen-tip position to Unity using the Haptics Direct plug-in and Unity communicates force feedback to the device depending on the viscosity level set for each trial. The movement data were analyzed offline using Python.}
+\label{fig:architecture}
+\end{figure}
+
+\noindent The system has three key components: the 3D Systems Touch haptic device, the Unity application (version 6000.6.2f1), and offline analysis with the use of Python. With the movement of the stylus, the Haptics Direct plug-in provides the application with the pen-tip position. The application uses this data to draw the pen tip on the screen and then sends force commands to the haptic device through this plug-in based on the level of viscosity specified for the particular trial. The trial sequence and recording of pen-tip positions at a rate of 50~Hz is performed by the custom C\# scripts.
+
+\vspace{3mm}
+\noindent Position scaling was done using a ruler in order to report any tracing error in millimeters. The ruler was aligned with each axis of the tracing, and the position of the pen tip at 0 and 100~mm was noted. In each test, the scale was then calculated by dividing 100~mm with the displacement in Unity units. Three tests were performed on each axis. On average from six manual calibration tests (three tests per axis), the scale was $2.265 \pm 0.066$~mm per Unity unit (mean $\pm$ SD) with a relative standard deviation of 2.9\%, 1.1\% on X, and 4.5\% on Y. The theoretical scale of 2.2727~mm per Unity unit differed from the experimental mean by approximately 0.34\%.
+
+% \begin{table}[!htbp]
+% \centering
+% \caption{Ruler Calibration over 100 mm (Unity Units)}
+% \label{tab:calib}
+% \small
+% \begin{tabular}{@{}ccccc@{}}
+% \toprule
+% Axis & 0~mm & 100~mm & $\Delta$ & $c$ (mm/unit)\\
+% \midrule
+% X & $-1.95$ & 41.75 & 43.70 & 2.288\\
+% X & 0.93 & 44.99 & 44.06 & 2.270\\
+% X & $-0.78$ & 43.87 & 44.65 & 2.240\\
+% Y & 7.95 & 53.89 & 45.94 & 2.177\\
+% Y & 7.73 & 52.37 & 44.64 & 2.240\\
+% Y & 7.89 & 49.99 & 42.10 & 2.375\\
+% \midrule
+% \multicolumn{4}{@{}l}{Mean $\pm$ SD} & $2.265 \pm 0.066$\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\vspace{3mm}
+\noindent In both viscosity conditions, the same haptic pen and visual task were used. For OFF condition, the viscosity sent by Unity was 0 N, which served as a baseline for comparison purposes. For HIGH condition, the viscosity opposed the pen movement and scaled up to a maximum of 0.8 N with the pen tip velocity smoothed, as illustrated in Eqn.\eqref{eq:viscous_force} below, starting at 2 mm/s speed.
+\begin{equation}
+\mathbf{F}_{\mathrm{target}} = -\min\!\left(b\,\lVert\mathbf{v}\rVert,\,F_{\max}\right)\frac{\mathbf{v}}{\lVert\mathbf{v}\rVert},
+\label{eq:viscous_force}
+\end{equation}
+where $\mathbf{v}$ is the smoothed velocity of the pen-tip, $b=0.05~\mathrm{N\,s/mm}$ $(50~\mathrm{N\,s/m})$ is the viscosity increment, and $F_{\max}=0.8$~N is the force bound. The target force reached the cap at a smoothed pen-tip speed of 16~mm/s. The cap was below the device's continuous force rating of 0.88~N. Below 2~mm/s, the target force was set to zero. Pen-tip velocity was estimated from successive position measurements and smoothed with a first-order exponential filter ($\alpha=0.85$).
+
+\vspace{3mm}
+\noindent Unity updated the force command once per display frame and limited each change to 0.01~N. The Haptics Direct plug-in applied the latest command through its constant-force effect in a 1~kHz servo loop. The commanded force magnitude was logged at 50~Hz alongside the pen-tip position. In HIGH, the mean logged force magnitude across traces was $0.56\pm0.16$~N, with a peak of 0.80~N.
+
+\newpage
+\subsection{Experimental Design}
+The study used a within-subject design to compare spiral tracing under two viscosity conditions (OFF and HIGH). Each participant completed both conditions, allowing tracing performance to be compared within the same individual. The study included 23 healthy adults from Purdue University Northwest (age $24.0 \pm 4.5$~years, 7 female and 16 male). Participants provided informed consent under Institutional Review Board protocol STUDY2026-00000562. They held the stylus in their dominant hand and rested the hand on a mousepad while tracing with wrist movement as shown in Figure~\ref{fig:setup}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/haptic_setup.jpg}
+\caption{Participant setup for the spiral-tracing task. The participant held the haptic stylus in the dominant hand and rested the hand on a mousepad.}
+\label{fig:setup}
+\end{figure}
+
+\noindent The Unity interface displayed three spiral sizes (big, medium, and small). During each trial, the active spiral appeared at full contrast, with a green marker at the start and a red marker at the end as shown in Figure~\ref{fig:unity}. Participants began at the top and traced clockwise. In inward trials, they moved from the outer turn toward the center. In outward trials, they moved from the inner turn toward the outside. Visual lanes corresponding to 1.36~mm were used for all three spiral sizes. The lanes acted as visual guides only and no forces were applied on the pen to lead it to the desired path.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth,trim=0 0 0 130bp,clip]{figures/unity_scene.png}
+\caption{The Unity window for the spiral tracing task. There are three different sizes of spirals presented. The spiral that has to be traced is highlighted in full contrast and there is a green marking at the beginning and red marking at the end. Tracing was done from the green marking to the red one in a clockwise direction.}
+\label{fig:unity}
+\end{figure}
+
+\newpage
+\vspace{3mm}
+\noindent The reference path consisted of three-turn Archimedean spirals, where the radius varied by a constant amount with each turn. The turns were grouped into zones; Zone~1 being the first turn, Zone~2 being the second turn, and Zone~3 being the third turn. Inward traces would thus pass through Zones~3, 2, and 1; whereas outward traces would pass through Zones~1, 2, and 3. Radial numbering of zones enabled comparisons of the same area in different trace directions as depicted in Figure~\ref{fig:zones}.
+
+\colfig{0.6}{figures/zones.png}{Spiral zones and tracing sequence. Zone~1 is the inner revolution, Zone~2 is the middle revolution, and Zone~3 is the outer revolution. (a) Inward tracing starts from Zone~3 to Zone~2 to Zone~1. (b) Outward tracing starts from Zone~1 to Zone~2 to Zone~3.turn\label{fig:zones}}
+
+\noindent The dimensions of the three spirals were different with regard to their inner radius, outer radius and pitch but they had a common lane width. The dimensions are presented in Table~\ref{tab:dims}.
+
+\begin{table}[!htbp]\centering
+\caption{Dimensions of the three spiral tracing paths, in millimeters of pen tip displacement.}
+\label{tab:dims}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Spiral & Outer radius ($r_{\mathrm{out}}$)& Inner Radius ($r_{\mathrm{in}})$ & Pitch & Lane width\\
+\midrule
+Big & 13.64 & 3.41 & 3.41 & 1.36\\
+Medium & 10.23 & 2.50 & 2.58 & 1.36\\
+Small & 6.82 & 1.70 & 1.70 & 1.36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Each participant performed two practice traces prior to 2 rounds. The procedure for each trial is illustrated in Table~\ref{tab:trial_procedure}, and practice traces were not analyzed.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sequence of trials for each participant.}
+\label{tab:trial_procedure}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Stage & Procedure & Traces \\
+\midrule
+Practice & Two traces made on the large spiral, one inward and one outward, with one trace in OFF mode and one trace in HIGH mode. Tracing directions were varied randomly. & 2 \\
+Break & The participants rested for 7~s prior to beginning Round~1. & \textemdash \\
+Round 1 & Two traces of each size in a pre-defined order (large, medium, small). One inward and one outward trace of each size, one being in OFF and the other in HIGH. & 6 \\
+Rest & The participants rested for 60~s before beginning Round~2. & \textemdash \\
+Round 2 & The participants traced the same size order. The directions for each size were opposite to the respective viscosities. & 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The viscosity condition was counterbalanced for each participant ID. For odd participant IDs, HIGH and then OFF viscosities were experienced at each spiral size; for even participant IDs, the opposite order was used. In Round~1, participants traced spirals outward using OFF viscosity and traced inward using HIGH viscosity. This was reversed in Round~2. During two rounds, all four possible combinations of direction and viscosity were planned to be experienced by each participant at each spiral size. Participants did not know which of the viscosity conditions was active; however, the viscosity could be felt when tracing HIGH viscosities.
+
+\newpage
+\subsection{Evaluation Metrics}
+
+Error score (ES) was used as the main dependent variable to measure how close was the tracking of the spiral by the pen tip. Tracing error at each sample was defined as the distance between the recorded position of the pen tip and the nearest reference point in half a turn around the previous matched point. It decreased the possibility of incorrect matching of points by turns.
+
+\vspace{3mm}
+\noindent The spiral made of three turns consisted of 1,080 one-degree bins. The samples were allocated into the bins depending on the angle of the matched reference point, counted from the beginning of the spiral. Absolute tracing errors were calculated for each bin separately, and then the average values of the bins were calculated.
+
+\vspace{3mm}
+\noindent Weighting the error by angle lessened the effect of areas where slow motion generated more samples. The error score was obtained from
+\begin{equation}
+\mathrm{ES} = \frac{c}{B}\sum_{b \in \mathcal{B}}\bar{e}_b,
+\label{eq:error_score}
+\end{equation}
+where $\bar{e}_b$ is the average absolute error in bin $b$ in Unity units, $\mathcal{B}$ is the set of bins included in the score calculation, $B$ is the number of bins in the set, and $c=2.2727$~mm per Unity unit is the conversion factor. A smaller score represented a better match to the reference spiral. The same calculation was performed for the 360 bins of one degree each in each turn to detect the places of deviation. Leading empty bins were assigned the average error of the first non-empty bin. All following empty bins had the error value equal to the previous bin. The same set of bins was used for the total trace score and for per-turn scores. A trace was counted as complete if the matched reference point reached at least 98\% of the arc length of the reference. If a trace was retried, only the last one was used for analysis.
+
+\vspace{3mm}
+\noindent RMS error assigned more importance to deviations of greater magnitude, whereas maximum error referred to the greatest deviation in a trace. The two helped supplement the error score by describing the deviations that might be diluted by calculating the mean value from the whole trace. The signed error reflected the orientation of the deviation in relation to the reference center line. If the signed error value was negative, it implied that the deviation was in the inward direction of the spiral, while if it was positive, it meant that the deviation was in the outward direction of the spiral. Error area (mm$^2$) was obtained by integration of absolute error along the reference spiral using the trapezoidal rule. A sample was considered out-of-lane if its absolute error was greater than half the lane width (0.68~mm), and out-of-lane time was computed as the product of such samples and the sampling interval (0.02~s). Both completion time and average pen-tip speed assisted in interpretation of the tracing accuracy in addition to the speed of the movement. Average speed of the stylus was determined separately for each trace. Distance between the consecutive stylus positions in the plane was divided by the sampling interval (0.02~s at 50~Hz), and these speeds were averaged. For equal sampling rates, this corresponds to the division of total distance travelled by the stylus by the time between the first and the last sample.
+
+\vspace{3mm}
+\noindent Path efficiency was the ratio between the arc length used as the reference and the distance moved by the pen tip. Turn skips captured brief departures toward a neighbouring turn that could contribute little to the overall error score. Skip was detected where the pen was nearer to the next turn rather than the existing turn. Consecutive samples meeting this criterion were grouped into a single event, so a new skip was counted only after the pen tip had returned closer to the current turn.
+
+\vspace{3mm}
+\noindent Movement smoothness was quantified using log dimensionless jerk (LDLJ), which is based on the rate of change of acceleration \cite{Balasubramanian2015}. LDLJ was computed from the in-plane pen-tip position, with velocity and jerk obtained by numerical differentiation:
+\begin{equation}
+\mathrm{LDLJ} = -\ln\!\left(\frac{T^{3}}{v_{\mathrm{peak}}^{2}}\int_{0}^{T}\lVert\mathbf{j}(t)\rVert^{2}\,dt\right),
+\label{eq:ldlj}
+\end{equation}
+where $T$ is the duration of the trace, $v_{\mathrm{peak}}$ is the peak velocity, and $\mathbf{j}(t)$ is the jerk vector. Higher LDLJ values indicate smoother movement.. Sub-movement rate measured variations in speed along the trace. First, the pen tangential velocity was filtered using an 11-point Savitzky-Golay smoothing method that estimates the polynomial in a moving window. Filtering eliminated small variations in the velocity signal prior to detecting the peaks. A third order polynomial was used, and only speed peaks with a prominence larger than 1~mm/s were counted. The number of detected peaks was then divided by the trace duration to get the sub-movement rate.
+
+
+\subsection{Data Analysis}
+
+\textbf{Statistical Analysis: }\noindent A $t$-test for paired samples was used to compare each individual's mean error score (ES) between the HIGH and OFF viscosity conditions based on all completed traces. We present the mean difference (HIGH-OFF) between pairs in millimeters, the 95\% confidence interval, and Cohen's $d_z$, where the mean difference $d_z$ is the paired effect size. The Shapiro--Wilk test was used to evaluate normality of the paired differences. Sensitivity analyses used the Wilcoxon signed-rank test, a paired permutation test with 20{,}000 flips of the signs, and a 95\% percentile bootstrap interval using 20{,}000 re-sampled participants. Spearman's rank correlation ($r_s$) was calculated using one mean completion time and one mean ES per participant, each averaged across both viscosity conditions.
+
+\vspace{3mm}
+\noindent Mixed-effects models fitted by maximum likelihood estimated the HIGH--OFF difference in trial-level log ES with and without adjustment for completion time. Both models included viscosity, spiral size, tracing direction, and round as fixed effects, with participant-specific random intercepts and viscosity slopes. The adjusted model also included log completion time centred within participant. A likelihood-ratio test compared adjusted models with and without the viscosity-by-round interaction. Wald tests evaluated the round-specific contrasts from the interaction model. The estimated viscosity differences were expressed as percentages.
+
+\vspace{3mm}
+\noindent The Friedman test compared unadjusted ES across spiral sizes within participants. Paired $t$-tests compared participant means between viscosity conditions within each turn and separately for each secondary outcome. A Poisson generalized estimating equation clustered by participant tested the viscosity-by-size interaction for turn-skip counts. The paired turn-level and within-size turn comparisons used $p$-values.
+
+\vspace{3mm}
+\noindent A cluster-based permutation test examined where error differed along the trace. Mean absolute error was calculated in 108 bins of $10^\circ$ from trace onset and averaged within each participant and viscosity condition. Clusters consisted of adjacent bins with paired $t$ statistics of the same sign and $|t|>t_{0.975,22}$. The observed cluster masses, calculated by summing the $t$ statistics within each cluster, were compared with the maximum absolute cluster mass from each of 5{,}000 random sign flips of the participant difference profiles.
+
+\vspace{3mm}
+\noindent Within-session repeatability was assessed using each participant's mean ES in each round, averaged across both viscosity conditions. The single-measure consistency intraclass correlation coefficient, ICC(3,1), quantified relative consistency between rounds. Its 95\% bootstrap interval was estimated by resampling participants with both round scores kept together. Bland--Altman analysis used Round~2 minus Round~1 differences. The 95\% limits of agreement were calculated as the mean difference $\pm 1.96$ times the standard deviation of the differences. The standard error of measurement (SEM) was the square root of the residual mean square from the two-way analysis of variance used to calculate the ICC. The 95\% minimum detectable change was calculated as $\mathrm{MDC}_{95}=1.96\sqrt{2}\,\mathrm{SEM}$.
+
+\newpage
+\noindent \textbf{Exploratory Machine Learning: }\noindent The exploratory machine learning analyses used 275 traces from 23 participants to predict tracing error, identify high-error traces, and distinguish the two viscosity conditions in held-out participants. For whole-trace error prediction, linear regression, random forest, and XGBoost were compared with a baseline that predicted the mean error of the training traces. The models used spiral size, tracing direction, viscosity condition, and seven measures calculated over the full trace: mean speed, speed variability, log dimensionless jerk, sub-movement rate, pause fraction, variability in the pen's vertical position, and completion time.
+
+\vspace{3mm}
+\noindent In leave-one-participant-out validation, all traces from one participant were held out for testing, and the models were fitted on traces from the remaining participants. Random forest and XGBoost hyperparameters were selected within each training set using four-fold cross-validation grouped by participant, with mean absolute error (MAE) as the selection criterion. Linear regression inputs were standardized using the training data in each fold. Predictions for all held-out participants were pooled to calculate MAE, root mean square error (RMSE), and $R^2$. The 95\% confidence intervals were estimated by resampling participants with replacement and keeping each participant's traces together.
+
+\vspace{3mm}
+\noindent Two linear regression models tested whether error on the first turn could help predict mean error over the remaining two turns. The first model used spiral size, tracing direction, and viscosity condition. The second also used error from the first turn traversed, which was the inner turn for outward traces and the outer turn for inward traces. Both models were evaluated on the same held-out participants. In each fold, the training-mean baseline predicted the average error over the remaining two turns, calculated from the training traces. A paired participant bootstrap provided a 95\% confidence interval for the change in MAE.
+
+\vspace{3mm}
+\noindent The ablation analysis used linear regression to compare four feature sets. Geometry alone included spiral size and tracing direction. The three other sets added viscosity, movement measures, or both. Each comparison used the same held-out traces and the same participant resamples for both feature sets. For the geometry-only model, mean absolute SHAP values summarized the magnitude of each input's contribution to predictions relative to its mean in the training fold. Permutation importance was calculated as the increase in held-out MAE after shuffling each input group. Spiral-size indicators were shuffled together, and tracing direction was shuffled separately. Each input group was shuffled 30 times per held-out participant.
+
+\vspace{3mm}
+\noindent Logistic regression was used to classify traces with relatively high whole-trace error. In each validation fold, the median error of the training traces defined the threshold. Traces with observed errors above this threshold were labeled high error in both the training and held-out sets. The classifier used geometry, viscosity, and movement measures, with input scaling fitted on the training data. A predicted probability of at least 0.50 was used to assign the high-error class. Performance was summarized using balanced accuracy, F1 score, area under the receiver operating characteristic curve (ROC AUC), and a confusion matrix.
+
+\vspace{3mm}
+\noindent Logistic regression, random forest, and gradient boosting were used to distinguish OFF from HIGH viscosity using 15 tracing features, spiral size, and tracing direction. Force measurements were excluded. Each tracing feature was centred by subtracting the participant's mean across their own traces. The mean for the held-out participant was calculated from that participant's traces. Leave-one-participant-out performance was summarized using accuracy and ROC AUC. Permutation importance was calculated as the decrease in ROC AUC after shuffling each input in the logistic regression model fitted to the full dataset.
+
+\vspace{6mm}
+\noindent \textbf{Power and sample size: }\noindent A mixed-effects model fitted to log ES was used to simulate 2{,}000 studies at each sample size, with 12 traces per participant. Power was estimated as the proportion of simulated studies with $p<0.05$. Without adjustment for completion time, the simulations estimated the smallest overall viscosity effect detectable with 80\% power in a study of 23 participants. The simulations also estimated the sample size needed for 80\% power to detect a viscosity-by-round interaction of the magnitude observed in this study. Resampling participants with replacement provided a second sample-size estimate for the interaction.
+
+\vspace{3mm}
+\noindent Analyses were conducted in Python using SciPy, statsmodels, scikit-learn, and XGBoost. Where applicable, hypothesis tests were two-sided with $\alpha=0.05$.
+
+
+
+% \section{Results}
+
+% \subsection{Tracing Outcomes by Viscosity Condition}
+
+% \noindent Mean tracing error was 0.521~mm with viscosity OFF and 0.441~mm with HIGH, a 15\% reduction. The analysis included 275 of the 276 recorded traces from 23 participants; one false start was excluded. Twenty of the 23 participants had lower mean error with HIGH. Table~\ref{tab:primary} shows the paired comparison and statistical checks. Paired differences are calculated as HIGH minus OFF.
+
+% \begin{table}[!htbp]
+% \centering
+% \caption{Tracing error with viscosity OFF and HIGH ($n=23$) }
+% \label{tab:primary}
+% \small
+% \begin{tabular}{@{}ll@{}}
+% \toprule
+% Measure & Result \\
+% \midrule
+% \multicolumn{2}{@{}l}{\textit{Mean tracing error (mm)}} \\
+% OFF (mean $\pm$ SD) & $0.521 \pm 0.165$ \\
+% HIGH (mean $\pm$ SD) & $0.441 \pm 0.174$ \\
+% \addlinespace
+% \multicolumn{2}{@{}l}{\textit{Paired comparison}} \\
+% Mean difference & $-0.080$~mm \\
+% 95\% confidence interval & $-0.116$ to $-0.044$~mm \\
+% Paired $t$-test & $t(22)=-4.56$, $p<0.001$ \\
+% Effect size ($|d_z|$) & 0.95 \\
+% \addlinespace
+% \multicolumn{2}{@{}l}{\textit{Statistical checks}} \\
+% Shapiro--Wilk test & $p=0.11$ \\
+% Wilcoxon signed-rank test & $p<0.001$ \\
+% Paired permutation test & $p<0.001$ \\
+% 95\% bootstrap interval & $-0.115$ to $-0.048$~mm \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \noindent Figure~\ref{fig:traces} shows Round~2 traces from a participant whose improvement and completion time were close to the group medians. With viscosity OFF, the participant crossed the inner edge of the lane more often. With HIGH, the traces stayed closer to the centerline.
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=0.7\linewidth]{figures/traces.png}
+% \caption{Round~2 traces from one participant with viscosity OFF (top) and HIGH (bottom). The gray band shows the 1.36~mm tracing lane, and the dashed line marks its center. Green and red markers indicate the start and end of each trace.}
+% \label{fig:traces}
+% \end{figure}
+
+% \newpage
+% \vspace{3mm}
+% \noindent Figure~\ref{fig:card} shows the results card displayed after the final trace for the participant in Figure.~\ref{fig:traces}. The card shows tracing error and completion time under both viscosity conditions. This participant had an overall error score of 0.47~mm, with 16\% lower error under HIGH viscosity.
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=0.6\linewidth]{figures/results_card.png}
+% \caption{End-of-session results card for the participant shown in Fig.~\ref{fig:traces}.}
+% \label{fig:card}
+% \end{figure}
+
+% \vspace{3mm}
+% \noindent Participants took longer to finish the traces with HIGH viscosity. Mean completion time increased from 15.2 to 17.8~s, a 17\% increase. Figure~\ref{fig:speed} shows each participant's completion time and tracing error under both conditions. Across the 23 participant averages, longer completion times were associated with lower tracing error (Spearman's $r_s=-0.69$, $p<0.001$).
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=0.7\linewidth]{figures/speed_accuracy.png}
+% \caption{Completion time and tracing error by viscosity condition. Each point represents one participant in one condition. Lines connect observations from the same participant. The Spearman correlation reported in the text was calculated using one average per participant across both viscosity conditions.}
+% \label{fig:speed}
+% \end{figure}
+
+
+% \noindent The mixed-effects model without completion time estimated 16.9\% lower error with HIGH viscosity. In the model that adjusted for completion time, spiral size, direction, and round, the estimated reduction was 8.8\%. Table~\ref{tab:models} gives the confidence intervals for both estimates.
+% \noindent The difference between viscosity conditions was larger in Round~2. The estimated reduction in error with HIGH was 8\% in Round~1 and 23\% in Round~2. The viscosity-by-round interaction gave $p=0.016$.
+
+% \begin{table}[!htbp]
+% \centering
+% \caption{Estimated reduction in tracing error with HIGH viscosity.}
+% \label{tab:models}
+% \small
+% \setlength{\tabcolsep}{4pt}
+% \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrcc@{}}
+% \toprule
+% Comparison & Reduction & 95\% CI & $p$ \\
+% \midrule
+% Without time adjustment & 16.9\% & 11.5--22.0\% & \\
+% With time adjustment    & 8.8\%  & 1.1--15.9\%  & 0.025 \\
+% Round~1                 & 8\%    &              & 0.19 \\
+% Round~2                 & 23\%   &              & $<0.001$ \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
+
+% \noindent \textbf{Movement patterns (RQ3).} With HIGH viscosity, sub-movement rate increased from 3.00 to 4.00 peaks per second, log dimensionless jerk became more negative, and path efficiency decreased. The difference in sub-movement rate between OFF and HIGH was similar across the smoothing windows tested. Participants also spent less time outside the tracing lane and skipped fewer turns. Table~\ref{tab:sec} summarizes the secondary outcomes.
+% \begin{table}[!htbp]
+% \centering
+% \caption{Participant means for secondary outcomes by viscosity condition ($n=23$).}
+% \label{tab:sec}
+% \small
+% \begin{tabular}{@{}lrrc@{}}
+% \toprule
+% Measure & OFF & HIGH & $p$ \\
+% \midrule
+% RMS error (mm) & 0.610 & 0.532 & $<0.001$ \\
+% Maximum error (mm) & 1.66 & 1.56 & 0.19 \\
+% Signed error (mm) & $-0.190$ & 0.047 & $<0.001$ \\
+% Error area (mm$^2$) & 61.0 & 53.0 & 0.002 \\
+% Completion time (s) & 15.2 & 17.8 & $<0.001$ \\
+% Mean speed (mm/s) & 10.9 & 9.1 & $<0.001$ \\
+% Time outside lane (\%) & 25.0 & 18.5 & $<0.001$ \\
+% Path efficiency & 0.966 & 0.909 & $<0.001$ \\
+% Turn skips per trace & 1.89 & 1.16 & $<0.001$ \\
+% Sub-movements per second & 3.00 & 4.00 & $<0.001$ \\
+% Log dimensionless jerk & $-18.1$ & $-19.8$ & $<0.001$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \subsection{Spiral Characteristics and Measurement Repeatability}
+
+% \noindent The largest observed reduction in tracing error was in the middle turn, where mean error decreased from 0.573 to 0.437~mm with HIGH viscosity. The reductions in the inner and outer turns were smaller, as this is summarized in Table~\ref{tab:turns}.
+% \begin{table}[!htbp]
+% \centering
+% \caption{Mean tracing error by spiral turn and viscosity condition.}
+% \label{tab:turns}
+% \small
+% \begin{tabular}{@{}lrrc@{}}
+% \toprule
+% Spiral turn & OFF (mm) & HIGH (mm) & $p$ \\
+% \midrule
+% Inner & 0.515 & 0.446 & 0.008 \\
+% Middle & 0.573 & 0.437 & $<0.001$ \\
+% Outer & 0.476 & 0.445 & 0.14 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+% \vspace{5mm}
+% \noindent The cluster analysis identified one segment with lower error under HIGH viscosity ($p<0.001$). It extended from $510^\circ$ to $670^\circ$ along the traced path, which falls within the middle turn in both tracing directions as shown in Figure.~\ref{fig:along}.
+
+% \begin{figure}[!htb]
+% \centering
+% \includegraphics[width=0.6\linewidth]{figures/mean_tracing_error.png}
+% \caption{(a) Mean tracing error in $10^\circ$ bins measured from the start of each trace and pooled across spiral sizes and tracing directions. (b) Paired $t$ statistic by bin. Dashed lines mark the cluster-forming thresholds, and shading indicates the significant cluster.}
+% \label{fig:along}
+% \end{figure}
+
+
+% \noindent Mean completion times for the large, medium, and small spirals were 22.0, 14.8, and 12.7~s, respectively. The Friedman test for unadjusted error across sizes gave $p=0.062$. After accounting for completion time, estimated error was 18\% lower on the medium spiral and 30\% lower on the small spiral than on the large spiral. Both comparisons gave $p<0.001$. Adjusted error was 8\% higher for inward traces than for outward traces ($p=0.003$).
+
+% \vspace{3mm}
+% \noindent Turn skips were more frequent on smaller spirals, averaging 0.73, 1.32, and 2.52 skips per trace on the large, medium, and small spirals, respectively. With HIGH viscosity, mean turn skips decreased from 1.74 to 0.89 per trace on the medium spiral (49\%) and from 3.11 to 1.93 on the small spiral (38\%). The small spiral showed the larger absolute reduction, while the medium spiral showed the larger percentage reduction. The viscosity-by-size interaction did not reach statistical significance ($p=0.058$).
+
+% \vspace{3mm}
+% \noindent The between-round ICC(3,1) for the error score was 0.72, with a 95\% confidence interval of 0.44 to 0.87. The minimum detectable change was 0.26~mm. Error scores were 0.034~mm lower in Round~2 on average. The Bland--Altman analysis gave 95\% limits of agreement from $-0.29$ to $+0.23$~mm as shown in Figure.~\ref{fig:rep}.
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=0.7\linewidth]{figures/repeatability.png}
+% \caption{Between-round repeatability of the error score. (a) Comparison of Round~1 and Round~2 scores. The dotted line marks equality. (b) Bland--Altman plot. The solid line marks the mean difference, and the dashed lines mark the 95\% limits of agreement.}
+% \label{fig:rep}
+% \end{figure}
+
+
+% \subsection{Machine Learning Analyses}
+
+% \noindent Adding first-turn error to a model with spiral size, tracing direction, and viscosity reduced the held-out mean absolute error (MAE) for the remaining two turns from 0.176 to 0.150~mm (Fig.~\ref{fig:ml_first_turn}). The estimated reduction was 0.026~mm. The 95\% confidence interval ranged from a 0.001~mm increase to a 0.056~mm reduction.
+
+% \begin{figure}[!htbp]
+% \centering
+% % Replace the placeholder with the line below after uploading the figure.
+% % \includegraphics[width=\linewidth]{figures/task_b_first_turn.pdf}
+% \fbox{\parbox[c][30mm][c]{0.85\linewidth}{\centering First-turn prediction figure}}
+% \caption{Observed and predicted mean tracing error over the final two turns for held-out participants. Predictions from a training-mean baseline and models with and without first-turn error are shown.}
+% \label{fig:ml_first_turn}
+% \end{figure}
+
+% \vspace{3mm}
+% \noindent For whole-trace error, linear regression had the lowest held-out MAE at 0.126~mm. MAE was 0.131~mm for random forest, 0.133~mm for XGBoost, and 0.152~mm for the training-mean baseline. Adding movement measures to spiral geometry lowered MAE from 0.151 to 0.126~mm. Adding viscosity after the movement measures changed MAE by less than 0.001~mm.
+
+% \vspace{3mm}
+% \noindent Figure~\ref{fig:geometry_importance} shows how the geometry-only linear model used its inputs to estimate whole-trace error. SHAP values show how each input shifted individual predictions. Permutation importance shows how model performance changed when each input was shuffled.
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=\linewidth]{figures/geometry_importance.pdf}
+% \caption{SHAP values and permutation importance for the geometry-only linear regression model of whole-trace error.}
+% \label{fig:geometry_importance}
+% \end{figure}
+
+% \vspace{3mm}
+% \noindent The high-error classifier achieved a balanced accuracy of 76.0\% and a ROC AUC of 0.815. High error was defined relative to the median tracing error in each training fold.
+
+% \vspace{3mm}
+% \noindent For OFF versus HIGH viscosity, classification accuracy ranged from 91.6\% to 92.4\% with each participant held out in turn. Gradient boosting had the highest observed accuracy and ROC AUC (Table~\ref{tab:ml_viscosity}).
+
+% \begin{table}[!htbp]
+% \centering
+% \caption{Classification of OFF and HIGH viscosity with leave-one-participant-out testing.}
+% \label{tab:ml_viscosity}
+% \small
+% \begin{tabular}{@{}lrc@{}}
+% \toprule
+% Classifier & Accuracy & ROC AUC \\
+% \midrule
+% Logistic regression & 91.6\% & 0.970 \\
+% Random forest       & 92.0\% & 0.973 \\
+% Gradient boosting   & 92.4\% & 0.980 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \vspace{3mm}
+% \noindent Figure~\ref{fig:ml_viscosity} shows the held-out ROC curve for logistic regression and its feature importance from a separate fit to the full dataset. Shuffling sub-movement rate produced the largest drop in AUC (0.191), followed by log dimensionless jerk (0.085).
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=\linewidth]{figures/fig11_ml_viscosity_classifier.png}
+% \caption{(a) Logistic regression ROC curve based on predictions for held-out participants. (b) Decrease in ROC AUC after shuffling each feature in the logistic regression model fitted to the full dataset.}
+% \label{fig:ml_viscosity}
+% \end{figure}
+
+
+% \subsection{Power and Sample Size Estimates}
+
+% \noindent With 23 participants and 12 traces per participant, the smallest overall reduction in tracing error that the simulation could detect with 80\% power was 9.3\%. This estimate applies to the viscosity effect without adjustment for completion time.
+
+% \vspace{3mm}
+% \noindent To detect a viscosity-by-round interaction of the size estimated in this study, the simulation indicated that 38 participants would be needed for 80\% power with 12 traces per participant. Resampling the observed participant data gave an estimate of 42 participants as shown in Figure.~\ref{fig:power}.
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics[width=0.7\linewidth]{figures/P7_model_vs_resampling.png}
+% \caption{Estimated power by sample size from model-based simulation and participant resampling.}
+% \label{fig:power}
+% \end{figure}
+
+\section{Results}
+
+\subsection{Tracing Outcomes by Viscosity Condition}
+
+\noindent The mean tracing error dropped from 0.521~mm in the case of viscosity OFF to 0.441~mm in the case of HIGH, a decrease of 15\%. Out of 23 individuals participating in the study, 20 showed lower mean error in the case of HIGH. The sample size for the test comprised 275 out of 276 traces recorded, excluding one false start. The mean difference between paired values is $-0.080$~mm, and the sensitivity tests validated the paired test as per Table~\ref{tab:primary}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tracing error with viscosity OFF and HIGH ($n=23$) }
+\label{tab:primary}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Measure & Result \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Mean tracing error (mm)}} \\
+OFF (mean $\pm$ SD) & $0.521 \pm 0.165$ \\
+HIGH (mean $\pm$ SD) & $0.441 \pm 0.174$ \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Paired comparison}} \\
+Mean difference & $-0.080$~mm \\
+95\% confidence interval & $-0.116$ to $-0.044$~mm \\
+Paired $t$-test & $t(22)=-4.56$, $p<0.001$ \\
+Effect size ($|d_z|$) & 0.95 \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Statistical checks}} \\
+Shapiro--Wilk test & $p=0.11$ \\
+Wilcoxon signed-rank test & $p<0.001$ \\
+Paired permutation test & $p<0.001$ \\
+95\% bootstrap interval & $-0.115$ to $-0.048$~mm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\vspace{3mm}
+\noindent Figure~\ref{fig:traces} illustrates the difference for a participant whose improvement and completion time were close to the group medians. In Round~2, this participant crossed the inner edge of the tracing lane more often with viscosity OFF. With HIGH, the traces stayed closer to the centreline.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/traces.png}
+\caption{Round~2 traces from one participant with viscosity OFF (top) and HIGH (bottom). The gray band shows the 1.36~mm tracing lane, and the dashed line marks its center. Green and red markers indicate the start and end of each trace.}
+\label{fig:traces}
+\end{figure}
+
+\newpage
+\vspace{3mm}
+\noindent The end-of-session results card shows how tracing error and completion time were reported for the same participant as shown in Figure.~\ref{fig:card}. The error score for this individual was 0.47~mm, and showed 16\% less error at HIGH viscosity.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/results_card.png}
+\caption{End-of-session results card for the participant shown in Fig.~\ref{fig:traces}.}
+\label{fig:card}
+\end{figure}
+
+\vspace{3mm}
+\noindent \textbf{Accuracy of tracking and time to completion (RQ1):} The mean time to completion was 15.2 seconds when using LOW viscosity and was 17.8~seconds for HIGH viscosity, representing an increase of 17\%. In 23 participants, there was a strong negative correlation between time to completion and accuracy (Spearman's $r_s=-0.69$, $p<0.001$). See Figure~\ref{fig:speed}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/speed_accuracy.png}
+\caption{Completion time and tracing error by viscosity condition. Each data point is an individual participant in one condition. Lines connect measurements for each individual. The Spearman’s rank correlation mentioned in the text was obtained from averaging once per participant for both viscosity conditions.}
+\label{fig:speed}
+\end{figure}
+
+\vspace{3mm}
+\noindent For the mixed-effects model, 16.9\% less error in the HIGH group was found prior to including the completion time variable in the model. Following completion time correction, and adjusting for spiral size, direction and round, the estimated reduction was 8.8\%, as can be seen from Table~\ref{tab:models}. It is reasonable that the reduced estimation value is due to slower speed of tracing. One of the possible explanations is that slower movement gave participants more time to change their pen trajectory. The experiment analyzed completion time and tracing error, hence the influence of correction cannot be established.
+
+\vspace{3mm}
+\noindent \textbf{Differences between rounds (RQ2).} The reduction in error was 8\% in Round~1 and 23\% in Round~2, which differs by 15 percentage points. The viscosity-by-round interaction supported an estimated change in the condition difference between rounds ($p=0.016$). A larger reduction in Round~2 can be explained by participants' adjustment to viscosity in multiple attempts at tracing.
+
+\begin{table}[!htbp]
+\centering
+\caption{Estimated reduction in tracing error with HIGH viscosity.}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrcc@{}}
+\toprule
+Comparison & Reduction & 95\% CI & $p$ \\
+\midrule
+Without time adjustment & 16.9\% & 11.5--22.0\% & \\
+With time adjustment    & 8.8\%  & 1.1--15.9\%  & 0.025 \\
+Round~1                 & 8\%    &              & 0.19 \\
+Round~2                 & 23\%   &              & $<0.001$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{3mm}
+\noindent \textbf{Movement patterns (RQ3).} With HIGH viscosity, sub-movement rate increased by 33\%, from 3.00 to 4.00 peaks per second, and the difference was similar across the smoothing windows tested. Log dimensionless jerk became more negative, and path efficiency decreased from 0.966 to 0.909. At the same time, participants spent 6.5 percentage points less of the trace outside the lane and averaged 0.73 fewer turn skips per trace as shown in Table~\ref{tab:sec}. Participants therefore followed the reference path more closely while making more frequent changes in pen speed. Prior endovascular skill studies used movement and force measures to characterize instrument handling \cite{Estrada2016,RafiiTari2017}. In the present task, the calibrated path-error score and the movement measures captured different aspects of performance. Their ability to distinguish levels of catheter-navigation skill remains to be tested.
+
+\begin{table}[!htbp]
+\centering
+\caption{Participant means for secondary outcomes by viscosity condition ($n=23$).}
+\label{tab:sec}
+\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Measure & OFF & HIGH & $p$ \\
+\midrule
+RMS error (mm) & 0.610 & 0.532 & $<0.001$ \\
+Maximum error (mm) & 1.66 & 1.56 & 0.19 \\
+Signed error (mm) & $-0.190$ & 0.047 & $<0.001$ \\
+Error area (mm$^2$) & 61.0 & 53.0 & 0.002 \\
+Completion time (s) & 15.2 & 17.8 & $<0.001$ \\
+Mean speed (mm/s) & 10.9 & 9.1 & $<0.001$ \\
+Time outside lane (\%) & 25.0 & 18.5 & $<0.001$ \\
+Path efficiency & 0.966 & 0.909 & $<0.001$ \\
+Turn skips per trace & 1.89 & 1.16 & $<0.001$ \\
+Sub-movements per second & 3.00 & 4.00 & $<0.001$ \\
+Log dimensionless jerk & $-18.1$ & $-19.8$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Spiral Characteristics and Measurement Repeatability}
+
+\noindent \textbf{Spiral turn, size, and direction (RQ2).} The largest observed reduction was in the middle turn, where mean error decreased by 0.136~mm (24\%) with HIGH viscosity. The observed reductions were 0.069~mm in the inner turn and 0.031~mm in the outer turn as shown in Table~\ref{tab:turns}. The turn-level comparison was clearest in the middle turn, while the outer-turn difference was less certain.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean tracing error by spiral turn and viscosity condition.}
+\label{tab:turns}
+\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Spiral turn & OFF (mm) & HIGH (mm) & $p$ \\
+\midrule
+Inner & 0.515 & 0.446 & 0.008 \\
+Middle & 0.573 & 0.437 & $<0.001$ \\
+Outer & 0.476 & 0.445 & 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{5mm}
+\newpage
+\noindent The cluster analysis localized a segment of lower error under HIGH to $510^\circ$--$670^\circ$ from trace onset ($p<0.001$). This segment falls within the middle turn in both tracing directions as shown as in Figure.~\ref{fig:along}. The angle-resolved result shows where along the path the condition difference was detected and complements the mean error for each turn.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/mean_tracing_error.png}
+\caption{(a) Mean tracing error in $10^\circ$ bins measured from the start of each trace and pooled across spiral sizes and tracing directions. (b) Paired $t$ statistic by bin. Dashed lines mark the cluster-forming thresholds, and shading indicates the significant cluster.}
+\label{fig:along}
+\end{figure}
+
+\vspace{3mm}
+\noindent Mean completion times for the large, medium, and small spirals were 22.0, 14.8, and 12.7~s, respectively. The Friedman test gave $p=0.062$ for the unadjusted error comparison across sizes. After accounting for completion time, estimated error was 18\% lower on the medium spiral and 30\% lower on the small spiral compared with the large spiral (both $p<0.001$). 
+Adjusted error rate was 8\% greater in inward traces compared to outward traces ($p=0.003$). In these tests, one can see that the computed differences between spiral sizes are influenced by whether the time to complete the task is included in the analysis.
+
+\vspace{3mm}
+\noindent The number of turn skips increased with decreasing spiral size; there were, on average, 0.73, 1.32, and 2.52 turns skipped per trace in the large, medium, and small spirals, respectively. In HIGH viscosity, the mean turn skips decreased from 1.74 to 0.89 per trace in the medium spiral (49\%) and from 3.11 to 1.93 in the small spiral (38\%). The reduction was bigger in the small spiral due to the greater number of skips initially observed. For viscosity by spiral size interaction, $p=0.058$.
+
+\vspace{3mm}
+\noindent The between-round ICC(3,1) for the error score was 0.72, with a 95\% confidence interval of 0.44 to 0.87. Mean error was 0.034~mm lower in Round~2, and the Bland--Altman 95\% limits of agreement ranged from $-0.29$ to $+0.23$~mm as shown in Figure.~\ref{fig:rep}. The between-round minimum detectable change was 0.26~mm. The group mean difference between viscosity conditions was 0.080~mm. A change of that size in one participant's score would fall below the threshold estimated from between-round repeatability.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/repeatability.png}
+\caption{Between-round repeatability of the error score. (a) Comparison of Round~1 and Round~2 scores. The dotted line marks equality. (b) Bland--Altman plot. The solid line marks the mean difference, and the dashed lines mark the 95\% limits of agreement.}
+\label{fig:rep}
+\end{figure}
+
+\subsection{Machine Learning Analyses}
+
+\noindent The first-turn analysis examined whether early tracing error helped predict error over the remaining two turns. The model with variables of spiral size, trace direction, and viscosity yielded a held-out mean absolute error (MAE) of 0.176~mm. Incorporation of first-turn error caused the MAE to drop to 0.150~mm, a 15\% improvement. Root mean square error (RMSE) dropped from 0.270 to 0.231~mm, and held-out $R^2$ improved from $-0.024$ to 0.249. Figure~\ref{fig:ml_first_turn} plots the observed vs. predicted errors for each of the two models. Data points falling closer to the dotted line have smaller prediction errors. The estimate of the effect on MAE is $-0.026$~mm (95\% CI $-0.056$ to $0.001$~mm).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/task_b.png}
+\caption{Observed and predicted mean tracing error over the final two turns for held-out participants. The panels compare models with and without first-turn error.}
+\label{fig:ml_first_turn}
+\end{figure}
+
+\noindent For whole-trace error, linear regression gave the lowest observed held-out MAE at 0.126~mm, about 17\% below the training-mean baseline of 0.152~mm. Random forest and XGBoost also improved on the baseline, with MAEs of 0.131 and 0.133~mm, respectively. The held-out MAEs of the three regressors differed by at most 0.007~mm. Linear regression also had the lowest observed RMSE and the highest observed $R^2$ as shown in Table~\ref{tab:ml_regression_metrics}. Figure~\ref{fig:ml_model_comparison} shows the MAE estimates and their 95\% confidence intervals.
+
+\begin{table}[!htbp]
+\centering
+\caption{Whole-trace regression performance under leave-one-participant-out validation.}
+\label{tab:ml_regression_metrics}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & MAE (mm) & RMSE (mm) & $R^2$ \\
+\midrule
+Training-mean baseline & 0.152 & 0.221 & $-0.052$ \\
+Linear regression      & 0.126 & 0.185 & 0.258 \\
+Random forest          & 0.131 & 0.202 & 0.115 \\
+XGBoost                & 0.133 & 0.205 & 0.089 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/model_comp.png}
+\caption{Held-out MAE for the training-mean and three regression models with 95\% participant-bootstrap confidence intervals.}
+\label{fig:ml_model_comparison}
+\end{figure}
+
+\noindent The MAE summarizes prediction error across traces. The scatterplots in Figure.~\ref{fig:ml_regression_predictions} show where that error occurred. A point above the diagonal indicates that the model overpredicted tracing error, and a point below it indicates underprediction. The spread around the diagonal shows that the improvement over the training-mean baseline still leaves uncertainty in the error estimate for an individual trace.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/linear_regression.png}
+\hfill
+\includegraphics[width=0.48\linewidth]{figures/random_forest.png}
+
+\par\medskip
+\includegraphics[width=0.48\linewidth]{figures/xgboost.png}
+\caption{Observed and predicted whole-trace error for linear regression (top left), random forest (top right), and XGBoost (bottom) in held-out participants.}
+\label{fig:ml_regression_predictions}
+\end{figure}
+
+\vspace{3mm}
+\noindent The feature ablation examined which inputs accounted for the improvement in whole-trace prediction. The geometry-only model gave an MAE of 0.151~mm, close to the training-mean baseline of 0.152~mm. Adding movement measures to geometry reduced MAE to 0.126~mm. This was the largest observed reduction, with a paired change of $-0.025$~mm and a 95\% confidence interval of $-0.057$ to $0.003$~mm. 
+
+\newpage
+\vspace{3mm}
+\noindent Adding viscosity once movement measures were included changed MAE by less than 0.001~mm. These results suggest that recorded movements carried information about tracing error beyond the task settings, although the interval for adding movement measures included zero as shown in Figure.~\ref{fig:ml_ablation_changes}. Table~\ref{tab:ml_ablation_metrics} reports the held-out MAE, RMSE, and $R^2$ for each feature set.
+
+\begin{table}[!htbp]
+\centering
+\caption{Whole-trace regression performance by feature set under leave-one-participant-out validation.}
+\label{tab:ml_ablation_metrics}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Feature set & MAE (mm) & RMSE (mm) & $R^2$ \\
+\midrule
+Geometry only                 & 0.151 & 0.221 & $-0.054$ \\
+Geometry + viscosity          & 0.146 & 0.217 & $-0.023$ \\
+Geometry + movement measures  & 0.126 & 0.186 & 0.253 \\
+All eligible features         & 0.126 & 0.185 & 0.258 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/image.png}
+\caption{Held-out MAE across feature sets (left) and paired changes after adding viscosity or movement measures (right). Negative changes indicate lower MAE.}
+\label{fig:ml_ablation_changes}
+\end{figure}
+
+\newpage
+\noindent The viscosity comparison in Figure~\ref{fig:ml_resistance_ablation} shows what the condition label added when geometry was the only other input. Adding viscosity lowered MAE from 0.151 to 0.146~mm, a paired change of $-0.005$~mm (95\% CI $-0.008$ to $-0.002$~mm). The interval excluded zero, and the reduction was small in absolute terms. Together with the full ablation, this suggests that the viscosity label provided some predictive information when pen movement was unavailable and little additional information once movement was included.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/resistance_ablation.png}
+\caption{Held-out MAE with and without viscosity in the geometry model (left) and the paired change in MAE from adding viscosity (right). Intervals are 95\% participant-bootstrap confidence intervals.}
+\label{fig:ml_resistance_ablation}
+\end{figure}
+
+\vspace{3mm}
+\noindent In the geometry-only model, the small-spiral indicator had the largest mean absolute SHAP value among the plotted inputs. Shuffling either tracing direction or spiral size increased held-out MAE by about 0.001~mm as shown in Figure~\ref{fig:geometry_importance}. These small increases are consistent with the geometry-only model's MAE of 0.151~mm being close to the training-mean baseline of 0.152~mm.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/geometry_importance.png}
+\caption{Geometry-only linear regression. Mean absolute SHAP values are shown on the left, and the increase in held-out MAE after shuffling each input group is shown on the right.}
+\label{fig:geometry_importance}
+\end{figure}
+
+\vspace{3mm}
+\noindent The high-error classifier achieved a balanced accuracy of 76.0\%, an F1 score of 0.769, and an ROC AUC of 0.815. High error was defined using the median tracing error in each training fold. The classifier correctly flagged 110 of 138 high-error traces and correctly classified 99 of 137 low-error traces  as shown in Figure~\ref{fig:ml_high_error_confusion}. It missed 28 high-error traces and flagged 38 low-error traces. These counts show how often the classifier would miss a trace above the study threshold or flag one below it.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/confusion_matrix.png}
+\caption{Confusion matrix for high-error classification in held-out participants. Rows indicate observed classes and columns indicate predicted classes.}
+\label{fig:ml_high_error_confusion}
+\end{figure}
+
+\noindent The OFF versus HIGH classifiers distinguished the viscosity conditions from tracing measures and task characteristics. With each participant held out in turn and tracing features centered within participant, accuracy ranged from 91.6\% to 92.4\%. Gradient boosting had the highest observed accuracy and ROC AUC, although accuracy differed by only 0.8 percentage points across models as shown in Table~\ref{tab:ml_viscosity}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Classification of OFF and HIGH viscosity with leave-one-participant-out testing.}
+\label{tab:ml_viscosity}
+\small
+\begin{tabular}{@{}lrc@{}}
+\toprule
+Classifier & Accuracy & ROC AUC \\
+\midrule
+Logistic regression & 91.6\% & 0.970 \\
+Random forest       & 92.0\% & 0.973 \\
+Gradient boosting   & 92.4\% & 0.980 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The logistic regression ROC curve shows discrimination across classification thresholds for held-out participants (Fig.~\ref{fig:ml_viscosity}a). In a separate fit to the full dataset, shuffling sub-movement rate reduced AUC by 0.191, and shuffling log dimensionless jerk reduced it by 0.085 (Fig.~\ref{fig:ml_viscosity}b). These were the two largest drops in the permutation analysis. Their ranking is consistent with the paired results, where HIGH viscosity changed both the frequency of speed peaks and the jerk-based smoothness measure. Together, these findings show that the viscosity conditions differed in how participants moved the pen as well as in how closely they followed the spiral.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig11_ml_viscosity_classifier.png}
+\caption{(a) Logistic regression ROC curve based on predictions for held-out participants. (b) Decrease in ROC AUC after shuffling each feature in the logistic regression model fitted to the full dataset.}
+\label{fig:ml_viscosity}
+\end{figure}
+
+
+\newpage
+\subsection{Power and Sample Size Estimates}
+
+\noindent For a design with 23 participants and 12 traces per participant, the simulation estimated that a 9.3\% reduction in tracing error could be detected with 80\% power. This estimate applies to the overall viscosity effect without adjustment for completion time.
+
+\vspace{3mm}
+\noindent With 12 traces per participant, the simulation estimated that 38 participants would be needed for 80\% power to detect a viscosity-by-round interaction of the magnitude observed in this study. Resampling participants gave a similar estimate of 42 as shown in Figure~\ref{fig:power}. Together, the estimates suggest a sample of about 40 participants for a follow-up study designed to detect a comparable interaction.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/P7_model_vs_resampling.png}
+\caption{Estimated power by sample size from model-based simulation and participant resampling.}
+\label{fig:power}
+\end{figure}
+
+\vspace{6mm}
+
+\section{Discussion}
+
+Viscosity improved millimeter-scale tracing accuracy while increasing movement segmentation. Prior endovascular studies associated smoother tool motion with expertise \cite{Estrada2016,RafiiTari2017}. In the present task, however, lower tip error occurred alongside more frequent sub-movements when the force setting changed. This finding matters for simulator-based assessment because both measures can reflect the mechanics of the task as well as the operator's skill.
+
+\vspace{3mm}
+\noindent \textbf{Effect of viscosity on tracing accuracy and completion time (RQ1):}HIGH viscosity lowered mean tracing error from 0.521 to 0.441~mm, a 15\% reduction. It also lengthened mean completion time by 17\%. The model estimated a 16.9\% reduction in tracing error without accounting for completion time. When completion time was included, the estimate fell to 8.8\%. This smaller adjusted estimate is consistent with slower tracing contributing to the improvement. Slower tracing may have allowed more time for corrections. Viscosity changed both error and completion time. The model therefore cannot determine how much of the improvement was caused by slowing down. The estimated HIGH--OFF difference was larger in Round~2, when the direction--viscosity pairings were reversed. Across the spiral, the largest observed reduction in error occurred in the middle turn.
+
+\vspace{3mm}
+\noindent \textbf{Effect of spiral geometry on tracing error (RQ2):} After adjusting the completion time, the model estimated that tracing error was 18\% lower on the medium spiral and 30\% lower on the small spiral than on the large spiral. Inward traces showed an estimated error 8\% higher than outward traces. Because larger spirals took longer to trace, the adjusted size comparisons reflect differences at a fixed completion time rather than raw differences between spirals. In addition, spiral size was presented in a fixed order. Practice or fatigue effects may therefore have contributed to the observed size differences, and these effects cannot be separated from spiral size in the present design.
+
+\vspace{3mm}
+\noindent \textbf{Effect of viscosity on pen movement patterns (RQ3):} Sub-movement rate increased under HIGH viscosity in all 23 participants. The additional peaks in tangential speed may reflect more frequent adjustments. However, the peaks alone do not establish that these adjustments were intentional corrections. The low-speed force threshold and the force-rate limit may also have shaped this pattern as participants slowed and accelerated. Under HIGH viscosity, participants spent less time outside the lane and skipped fewer turns. Path efficiency, however, decreased. Closer tracking can therefore occur even when the pen travels less efficiently along the path. \textcolor{red}{Log dimensionless jerk also became more negative under HIGH viscosity. This indicates less smooth movement alongside improved tracing accuracy.} The classifiers distinguished OFF from HIGH viscosity with 91.6--92.4\% accuracy in leave-one-participant-out testing after within-participant centering. Because the classifiers excluded force measurements, their performance suggests that the recorded tracing behaviour itself carried information about the viscosity setting. For comparisons between trainees and experienced operators, using the same viscosity and reporting tip error alongside sub-movement rate would help account for the influence of the simulator on both measures.
+
+\vspace{3mm}
+\noindent The calibrated spiral task measures tip error in millimeters along a path of changing curvature under controlled viscosity. \textcolor{red}{This task extends earlier fixed-radius haptic-pen studies \cite{MajidiRad2024,Wight2024} by measuring tracing error in physical units and showing where along a path of changing curvature the benefit of viscosity was clearest. }The between-round ICC(3,1) for the error score was 0.72, with a 95\% confidence interval of 0.44 to 0.87. The study detected a mean difference of 0.080~mm between conditions, while the within-session minimum detectable change for an individual was 0.26~mm. A treatment effect of the size seen for mean viscosity would be hard to separate from within-session variability in a single trainee.
+
+\vspace{3mm}
+\noindent The exploratory regression analyses indicate that pen movement may partly explain why tracing error varies between trials. A model using geometry alone performed about as well as the training-mean baseline. Adding movement measures gave the largest improvement observed. Even so, the confidence interval for the change in prediction error included zero. Once movement measures were in the model, the viscosity condition added little predictive information. These models address prediction. They complement the paired analysis, which examined how viscosity changed tracing performance. Movement measures were computed over the full trace, so the models estimate error only after the trace is finished. The first-turn analysis asked a question closer to real-time feedback. Error on the first turn improved the point estimate for predicting error over the remaining turns. 
+
+\vspace{3mm}
+\noindent The viscosity classifiers also separated the OFF and HIGH conditions using tracing measures. In the logistic regression, sub-movement rate and log dimensionless jerk carried the most information. This agrees with the paired results for RQ3. Under HIGH viscosity, participants followed the spiral more closely, and their pen speed changed more often. Classification features were centred across each participant's own traces, and this included the held-out participant. The reported performance therefore holds only when several traces per person are available for centring. A separate classifier flagged high error using a threshold set from the training data. It therefore captures relatively high error within this task only. Linking that threshold to catheter-navigation skill would require validation with both trainees and experienced operators.
+
+\vspace{3mm}
+\subsection{Limitations}
+
+\noindent The experiment used 23 healthy participants using a haptic stylus to trace a plane trajectory, making the results hard to generalize to guidewire handling. In addition, the constant order of spiral sizes makes them vulnerable to effects of practice or fatigue. All participants received the directions that were associated with each viscosity condition in reverse order for both rounds. This means that the variation in the HIGH-–OFF difference in the two rounds was affected by the direction of tracing. If the participants performed HIGH before OFF, there might have been viscosity effects. Testing only OFF and HIGH left the response at intermediate viscosity levels unknown. The HIGH condition capped the rendered force at 0.8~N. Once the cap was reached, further increases in tracing speed did not increase the force magnitude. The effects of force-rate limit could not be isolated from the HIGH condition. The force log contained commanded force magnitudes sampled at 50~Hz. It did not measure the force delivered at the stylus or resolve changes at the 1~kHz servo rate, limiting the interpretation of how force changes related to individual sub-movements. The time-adjusted model accounted for completion time statistically. A within-participant comparison of OFF and HIGH trials traced at similar speeds would provide a separate check of whether the difference in tracing error persists at comparable speeds.
+
+\vspace{3mm}
+\section{Future Work}
+
+\noindent Future studies should counterbalance the order of spiral sizes to reduce the influence of practice and fatigue. Testing intermediate viscosity levels while varying the low-speed threshold and force-rate limit separately would help determine how each setting affects tracing accuracy and movement. Recording the force exerted by the device at the servo speed would be beneficial in determining the relation between the force variations and sub-movements. For a follow-up on the viscosity-by-round interaction, the two power analyses estimated that 38--42 participants would be needed for 80\% power to detect an interaction of the size observed here, assuming 12 planned traces per participant. Comparing trainees with experienced endovascular operators under matched viscosity and familiarization conditions would test whether the measures distinguish experience levels. Consistent evaluations throughout the training will determine their ability to notice any individual progress.
+
+\vspace{3mm}
+\section{Conclusion}
+% \noindent The calibrated haptic-pen task measured how closely participants followed a spiral path in millimetres. Across 23 healthy adults, HIGH viscosity reduced mean tracing error from 0.521 to 0.441~mm (15\%) and increased mean completion time by 17\%. After adjustment for completion time, spiral size, tracing direction, and round, the estimated reduction was 8.8\%. The largest observed reduction occurred in the middle turn. Participants traced closer to the target path under HIGH viscosity while making more frequent changes in pen speed, showing why accuracy and movement measures should be interpreted together. The error score supported group-level comparisons, while the between-round minimum detectable change of 0.26~mm indicates the scale of change needed to interpret an individual score. In the exploratory machine learning analyses, full-trace movement measures yielded lower estimated prediction error. First-turn error also reduced the estimated prediction error for the remaining turns, although the confidence interval included no improvement. Future studies should test whether the tracing measures distinguish trainees from experienced operators and whether early tracing error can support feedback during practice.
+
+\noindent The calibrated haptic-pen task quantified participants' tracing accuracy in millimeters along a spiral path. In 23 healthy adults, HIGH viscosity decreased the mean trace error from 0.521 to 0.441~mm (15\%) and increased mean completion time by 17\%. When accounting for completion time, spiral size, tracing direction, and round, the estimated effect size was a decrease of 8.8\%. The largest effect size of decreased error was seen in the middle turn. Participants traced more accurately with HIGH viscosity and made more changes in pen velocity, explaining the need to consider movement variables in addition to error. The error variable could be used for comparing groups while the minimum detectable change between rounds of 0.26~mm was necessary to interpret an individual error score. In the exploratory machine learning analysis, full-trace movement variables led to lower predicted error. First turn error also contributed to reduced predicted error for other turns, even though its confidence interval contained no improvement. Future research needs to investigate the ability of these measures to discriminate trainees from experienced users and provide feedback based on error.
+
+
+\bibliographystyle{sn-mathphys-num}
+\bibliography{sn-bibliography}
+\end{document}

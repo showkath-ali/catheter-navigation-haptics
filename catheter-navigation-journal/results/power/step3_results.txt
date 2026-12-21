@@ -1,0 +1,86 @@
+1. GENERATING MODEL (fitted to the 23 participants, log error)
+   viscosity (average) -16.9% | viscosity x round: extra -12.5% in Round 2 | small vs big -8.9% | outward vs inward -5.5%
+   SD participant baseline 0.337, SD of viscosity effect between people 0.069, trace noise SD 0.247
+
+2. POWER vs NUMBER OF PARTICIPANTS (2000 simulated studies per point, alpha = .05)
+effect  Viscosity (main effect)  Viscosity x round  Small vs big spiral  Outward vs inward  Viscosity x size (medium vs big)
+N                                                                                                                           
+8                          0.80               0.21                 0.27               0.12                              0.11
+10                         0.90               0.23                 0.31               0.15                              0.11
+12                         0.95               0.31                 0.40               0.18                              0.12
+15                         0.99               0.36                 0.49               0.22                              0.17
+18                         1.00               0.45                 0.57               0.27                              0.20
+20                         1.00               0.49                 0.63               0.31                              0.22
+23                         1.00               0.57                 0.71               0.33                              0.23
+26                         1.00               0.63                 0.74               0.39                              0.27
+30                         1.00               0.69                 0.81               0.43                              0.31
+35                         1.00               0.77                 0.86               0.51                              0.35
+40                         1.00               0.82                 0.90               0.56                              0.39
+50                         1.00               0.88                 0.97               0.64                              0.47
+60                         1.00               0.94                 0.98               0.75                              0.55
+80                         1.00               0.98                 1.00               0.84                              0.67
+100                        1.00               1.00                 1.00               0.92                              0.76
+   (1 s)
+
+   Participants needed:
+   Viscosity (main effect)            power at N=23: 100%   N for 80%:     8   N for 90%:    10
+   Viscosity x round                  power at N=23:  57%   N for 80%:    38   N for 90%:    53
+   Small vs big spiral                power at N=23:  71%   N for 80%:    29   N for 90%:    40
+   Outward vs inward                  power at N=23:  33%   N for 80%:    71   N for 90%:    96
+   Viscosity x size (medium vs big)   power at N=23:  23%   N for 80%:  >100   N for 90%:  >100
+
+   For effects that need more than 100 people (noncentral-t, using simulated contrast SD):
+   Viscosity (main effect)            standardized effect dz = 1.16  ->  N80 = 8, N90 = 10
+   Viscosity x round                  standardized effect dz = 0.46  ->  N80 = 40, N90 = 52
+   Small vs big spiral                standardized effect dz = 0.54  ->  N80 = 30, N90 = 39
+   Outward vs inward                  standardized effect dz = 0.34  ->  N80 = 70, N90 = 93
+   Viscosity x size (medium vs big)   standardized effect dz = 0.27  ->  N80 = 112, N90 = 149
+
+3. SENSITIVITY: power for different TRUE viscosity effects
+effect_pct  -20.0  -15.0  -10.0  -8.8   -5.0 
+N                                            
+8            0.90   0.68   0.36   0.29   0.13
+10           0.97   0.82   0.45   0.39   0.15
+12           0.99   0.90   0.57   0.46   0.19
+15           1.00   0.96   0.65   0.51   0.22
+18           1.00   0.98   0.76   0.64   0.25
+20           1.00   0.99   0.81   0.68   0.27
+23           1.00   1.00   0.87   0.76   0.32
+26           1.00   1.00   0.89   0.80   0.36
+30           1.00   1.00   0.94   0.84   0.36
+35           1.00   1.00   0.97   0.93   0.46
+40           1.00   1.00   0.99   0.95   0.49
+50           1.00   1.00   0.99   0.98   0.62
+60           1.00   1.00   1.00   1.00   0.69
+80           1.00   1.00   1.00   1.00   0.82
+100          1.00   1.00   1.00   1.00   0.90
+
+4. MINIMUM DETECTABLE EFFECT (80% power) vs N
+   Viscosity (main effect)    N=12: 13.1%  N=23: 9.3%  N=40: 7.0%  N=60: 5.7%
+   Viscosity x round          N=12: 22.5%  N=23: 15.9%  N=40: 12.2%  N=60: 10.1%
+
+5. PRECISION: expected 95% CI of the viscosity effect
+   N =  12: -16.9% [-23.9, -9.2]  (width 14.7 points)
+   N =  23: -16.9% [-22.0, -11.4]  (width 10.7 points)
+   N =  40: -16.9% [-20.9, -12.7]  (width 8.2 points)
+   N =  60: -16.9% [-20.2, -13.5]  (width 6.7 points)
+
+6. MORE PEOPLE OR MORE TRACES PER PERSON?  (power for viscosity x round)
+   12 traces per person: N for 80% = 38
+   24 traces per person: N for 80% = 22
+   36 traces per person: N for 80% = 15
+
+7. VALIDATION: fast contrast test vs full mixed-model fit (N = 23, 200 simulated studies)
+   power viscosity:  fast 100%  vs mixed model 100%
+   power interaction: fast 58%  vs mixed model 64%
+   agreement on significant / not (interaction): 90%
+
+   Resampling check: draw N real participants with replacement, test, repeat 2000x
+   Viscosity (main effect)    resampling N for 80% = 8  (model-based 8)
+   Viscosity x round          resampling N for 80% = 42  (model-based 38)
+
+8. SMALL STUDIES EXAGGERATE: average estimate among SIGNIFICANT results
+   viscosity x round, N =  8: power 19%, true -12.5%, mean significant estimate -22.0% (exaggeration x1.9)
+   viscosity x round, N = 12: power 31%, true -12.5%, mean significant estimate -19.5% (exaggeration x1.6)
+   viscosity x round, N = 23: power 57%, true -12.5%, mean significant estimate -15.8% (exaggeration x1.3)
+   viscosity x round, N = 40: power 82%, true -12.5%, mean significant estimate -13.8% (exaggeration x1.1)

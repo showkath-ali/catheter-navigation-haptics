@@ -1,0 +1,37 @@
+DATA: 23 participants, 275 traces (138 HIGH, 137 OFF); 15 movement features (force values excluded)
+
+A. Raw features  (leave-one-participant-out, 23 folds)
+   Logistic regression  accuracy = 0.895  AUC = 0.942  (per-participant accuracy median 0.92)
+   Random forest        accuracy = 0.876  AUC = 0.948  (per-participant accuracy median 0.92)
+   Gradient boosting    accuracy = 0.876  AUC = 0.935  (per-participant accuracy median 0.92)
+
+B. Features centred within each participant  (leave-one-participant-out, 23 folds)
+   Logistic regression  accuracy = 0.916  AUC = 0.970  (per-participant accuracy median 1.00)
+   Random forest        accuracy = 0.920  AUC = 0.973  (per-participant accuracy median 0.92)
+   Gradient boosting    accuracy = 0.924  AUC = 0.980  (per-participant accuracy median 0.92)
+
+Main model: Logistic regression on centred features (accuracy 0.916, AUC 0.970)
+   confusion matrix [rows true OFF, HIGH]: [[123, 14], [9, 129]]
+   sensitivity (HIGH detected) = 0.935, specificity (OFF detected) = 0.898
+   permutation test (500 label shuffles within participants): chance AUC = 0.498 (95th pct 0.579), p = 0.0020
+   AUC 95% CI (bootstrap over participants) = [0.940, 0.991]
+
+Feature importance (drop in AUC when the feature is shuffled):
+   submoves_per_s   0.191
+   ldlj             0.085
+   err_signed_mean  0.030
+   off_path_s       0.013
+   reversals        0.006
+   error_mm         0.005
+   time_s           0.004
+   pause_frac       0.004
+   speed_cv         0.004
+   rms_mm           0.003
+
+Mean of centred feature, HIGH minus OFF (direction of effect):
+   submoves_per_s   +1.023
+   ldlj             -1.792
+   err_signed_mean  +0.237
+   off_path_s       -0.480
+   reversals        +0.058
+   error_mm         -0.080

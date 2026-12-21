@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/Obj/
+unity/UserSettings/
+unity/Assets/StreamingAssets/
+unity/Assets/3DSystems/
+unity/Assets/3DSystems.meta
+reproduced_*
