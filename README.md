@@ -51,6 +51,10 @@ Open `catheter-navigation-journal/unity/` with **Unity 6000.6.2f1** and load `As
 
 The archive preserves the manuscript PDF and the available LaTeX snapshot as supplied. The project notes flag differing round-wise reduction values in those versions; verify the intended estimates and interpretation against the working manuscript before submission. Rebuilding the LaTeX source also requires the Springer Nature class and bibliography style, `sn-bibliography.bib`, and additional figures that are not present in the archive. See [`catheter-navigation-journal/manuscript/README.md`](catheter-navigation-journal/manuscript/README.md).
 
+## Contributors
+
+Thanks to [@prat459](https://github.com/prat459) for her help with the project.
+
 ## Data, privacy, and use
 
 The processed CSVs and some prediction tables contain coded participant-level research records. This repository is private by default. Keep it private unless the study team's data-sharing permissions and applicable ethics requirements allow publication. The archived results and models are research materials, not clinical or medical-device guidance.

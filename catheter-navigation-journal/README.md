@@ -34,6 +34,10 @@ The first-turn script writes beside the script. Use `--skip-xgboost` for the ML 
 
 Open `unity/` with Unity 6000.6.2f1 and use `Assets/CatheterSpiral/Scenes/SpiralTest.unity`. Restore the 3D Systems Haptics Direct assets from your team's authorized package, retaining their original Unity metadata and paths. Restore the required TextMesh Pro resources from the original project if prompted. The haptic experiment requires the Touch device and its drivers. Raw recordings and Unity caches are excluded from this archive.
 
+## Contributors
+
+Thanks to [@prat459](https://github.com/prat459) for her help with the project.
+
 ## GitHub
 
 Extract the ZIP and use this folder as the repository root. The processed CSVs and some prediction tables contain coded participant-level records. Confirm your team's data-sharing permission before making the repository public.
